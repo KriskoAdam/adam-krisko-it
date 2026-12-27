@@ -20,7 +20,7 @@ section{padding:80px 0}h2{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;m
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
 .card{background:linear-gradient(160deg,#12122a,#0b0b1c);border:1px solid #ffffff14;border-radius:20px;padding:26px;transition:.25s}.card:hover{transform:translateY(-4px);border-color:#00e5ff66}
 .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#00e5ff22,#7c3aed33);border:1px solid #00e5ff44}.ico svg{width:27px;height:27px;stroke:#00e5ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.info svg{width:20px;height:20px;stroke:#00e5ff;fill:none;stroke-width:1.9;vertical-align:-4px;margin-right:7px}.status{display:none;padding:15px 17px;border-radius:13px;font-weight:700}.status.ok{display:block;background:#052e22;border:1px solid #10b981;color:#a7f3d0}.status.err{display:block;background:#3b0a1e;border:1px solid #f43f5e;color:#fecdd3}button:disabled{opacity:.6}.card h3{margin:12px 0 8px;font-size:20px}.card p{color:#aab3d6;font-size:15px}
-.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}.work a{border-radius:22px;padding:34px;min-height:210px;display:flex;flex-direction:column;justify-content:flex-end}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px}.work a{border-radius:22px;overflow:hidden;display:flex;flex-direction:column}.work img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#fff}.work .wt{padding:24px 28px 28px;display:flex;flex-direction:column;gap:6px}
 .w1{background:linear-gradient(150deg,#052e22,#0a5c3f)}.w2{background:linear-gradient(150deg,#1b1040,#4c1d95)}.work b{font-size:28px}.work span{color:#ffffffcc}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}.info div{background:#0d0d20;border:1px solid #ffffff14;border-radius:18px;padding:24px}.info b{color:#00e5ff;display:block;margin-bottom:6px}
 form{display:grid;gap:12px;max-width:640px}input,textarea,select{background:#0d0d20;border:1px solid #ffffff22;border-radius:12px;padding:14px;color:#fff;font:inherit;width:100%}
@@ -39,8 +39,8 @@ footer{border-top:1px solid #ffffff14;padding:34px 0;color:#8b93b8;font-size:14p
 <section id="sluzby"><div class="wrap"><h2 data-i="sT"></h2><p class="sub" data-i="sS"></p><div class="grid" id="cards"></div></div></section>
 
 <section><div class="wrap"><h2 data-i="wT"></h2><p class="sub" data-i="wS"></p><div class="work">
-<a class="w1" href="https://www.adhdslovakia.eu" target="_blank" rel="noopener"><b>ADHD Slovakia</b><span data-i="w1"></span></a>
-<a class="w2" href="https://project-zero-research.vercel.app/en" target="_blank" rel="noopener"><b>Project Zero</b><span data-i="w2"></span></a>
+<a class="w1" href="https://www.adhdslovakia.eu" target="_blank" rel="noopener"><img src="https://www.adhdslovakia.eu/images/logo.png" alt="ADHD Slovakia" loading="lazy"><span class="wt"><b>ADHD Slovakia</b><span data-i="w1"></span></span></a>
+<a class="w2" href="https://project-zero-research.vercel.app/en" target="_blank" rel="noopener"><img src="https://project-zero-research.vercel.app/en/opengraph-image" alt="Project Zero" loading="lazy"><span class="wt"><b>Project Zero</b><span data-i="w2"></span></span></a>
 </div></div></section>
 
 <section><div class="wrap"><h2 data-i="iT"></h2><div class="info">
@@ -77,7 +77,7 @@ document.getElementById('cards').innerHTML=t.cards.map(c=>`<div class="card"><di
 document.getElementById('topic').innerHTML=t.topics.map(x=>`<option>${x}</option>`).join('');}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));set(lang);
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target);const btn=document.getElementById('sendBtn');const st=document.getElementById('status');const t=T[lang];btn.disabled=true;btn.textContent=t.sending;st.className='status';st.textContent='';
-try{const r=await fetch('https://formsubmit.co/ajax/Adam.krisko@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),topic:d.get('topic'),message:d.get('msg'),_subject:'[Kriško IT] '+d.get('topic')})});
+try{const r=await fetch('https://flowform.to/Adam.krisko@yahoo.com',{method:'POST',headers:{'Accept':'application/json'},body:new URLSearchParams({name:d.get('name'),email:d.get('email'),topic:d.get('topic'),message:d.get('msg'),_subject:'[Kriško IT] '+d.get('topic'),_gotcha:''})});
 const j=await r.json().catch(()=>({}));if(!r.ok||j.success===false||j.success==='false')throw new Error(j.message||'send failed');
 e.target.reset();st.className='status ok';st.textContent=t.ok;}
 catch(_){st.className='status err';st.textContent=t.err;}

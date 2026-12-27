@@ -4,7 +4,7 @@
 <meta property="og:title" content="Kriško IT služby"><meta property="og:description" content="Weby, opravy a nastavenie zariadení. Šaľa a okolie osobne, online celé Slovensko."><meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23060610'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%2300e5ff' font-family='Arial' font-weight='bold'>A</text></svg>">
 <style>
-*{box-sizing:border-box;margin:0}html,body{overflow-x:clip;max-width:100%}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#060610;color:#eef2ff;line-height:1.6;overflow-x:hidden}
+*{box-sizing:border-box;margin:0}html,body{overflow-x:clip;max-width:100%}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#060610;color:#ffffff;line-height:1.6;overflow-x:hidden}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;width:100%;margin:auto;padding:0 20px}
 header{position:fixed;inset:0 0 auto;z-index:9;background:rgba(6,6,16,.75);backdrop-filter:blur(14px);border-bottom:1px solid #ffffff14}
 nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0}.lang{display:flex;gap:6px;flex-wrap:wrap}.logo{font-weight:900;letter-spacing:-.5px}.logo span{color:#00e5ff}
@@ -13,8 +13,8 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-
 .hero:before{animation:drift1 6s ease-in-out infinite alternate;content:"";position:absolute;width:min(70vw,700px);height:min(70vw,700px);right:-25vw;top:-20vw;background:radial-gradient(circle,#00e5ff55,#7c3aed33 45%,transparent 70%);filter:blur(10px)}
 .hero:after{animation:drift2 7s ease-in-out infinite alternate;content:"";position:absolute;width:min(50vw,500px);height:min(50vw,500px);left:-20vw;bottom:-20vw;background:radial-gradient(circle,#ff2ea655,transparent 70%)}
 .hero .wrap{position:relative;z-index:1}.badge{display:inline-block;border:1px solid #00e5ff66;color:#7df3ff;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-h1{font-size:clamp(44px,9vw,96px);line-height:.95;letter-spacing:-3px;margin:22px 0}h1 em{font-style:normal;background:linear-gradient(90deg,#00e5ff,#a78bfa,#ff2ea6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2.6vw,24px);color:#c7cdea;max-width:720px}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+h1{font-size:clamp(44px,9vw,96px);line-height:.95;letter-spacing:-3px;margin:22px 0;color:#ffffff;opacity:1}h1 em{font-style:normal;color:#00e5ff;background:none;-webkit-background-clip:border-box;background-clip:border-box}
+.lead{font-size:clamp(18px,2.6vw,24px);color:#ffffff;opacity:1;max-width:720px}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
 .btn{background:linear-gradient(90deg,#00c2ff,#7c3aed);padding:15px 26px;border-radius:14px;font-weight:800;box-shadow:0 10px 40px #00c2ff44}.btn2{border:1px solid #ffffff33;padding:15px 26px;border-radius:14px;font-weight:800}
 section{padding:80px 0}h2{font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;margin-bottom:14px}.sub{color:#aab3d6;max-width:680px;margin-bottom:36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
@@ -27,6 +27,7 @@ form{display:grid;gap:12px;max-width:640px}input,textarea,select{background:#0d0
 footer{border-top:1px solid #ffffff14;padding:34px 0;color:#8b93b8;font-size:14px}
 @media(max-width:640px){nav{flex-wrap:nowrap;gap:8px;padding:12px 0}.logo{font-size:clamp(13px,4vw,17px);white-space:nowrap;min-width:0}.lang{flex-wrap:nowrap;gap:4px;flex-shrink:0}.lang button{padding:5px 9px;font-size:13px}.wrap{padding:0 16px}h1{letter-spacing:-1.5px;font-size:clamp(38px,12vw,56px)}h2{letter-spacing:-.8px}.badge{letter-spacing:.4px;line-height:1.4}.btn,.btn2{padding:14px 18px}.card,.work a,.info div{padding:22px}section{padding:56px 0}.hero{padding:130px 0 56px}a{overflow-wrap:anywhere}}
 @keyframes drift1{from{transform:translate(18vw,-8vh) scale(1)}to{transform:translate(-28vw,18vh) scale(1.35)}}@keyframes drift2{from{transform:translate(-16vw,14vh) scale(1.1)}to{transform:translate(26vw,-14vh) scale(1.45)}}@media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none}}
+h1,h2,h3,p,.lead,.badge,.btn,.btn2,.logo,.card p,.sub{opacity:1!important;visibility:visible!important}h1,p,.lead{color:#ffffff!important}.badge{color:#7df3ff!important}.btn{color:#ffffff!important}.btn2{color:#ffffff!important}
 </style></head><body>
 <header><div class="wrap"><nav><a class="logo" href="#" data-i="logo">KRIŠKO <span>IT</span> SLUŽBY</a>
 <div class="lang"><button data-l="sk" class="on">SK</button> <button data-l="en">EN</button> <button data-l="de">DE</button></div></nav></div></header>
@@ -70,7 +71,7 @@ topics:["Website","Gerät einrichten","Reparatur","Social Media","Discord","PWA-
 const ICONS={"web": "<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z'/></svg>", "phone": "<svg viewBox='0 0 24 24'><rect x='7' y='2.5' width='10' height='19' rx='2.5'/><path d='M10.5 5h3M12 18.5h.01'/></svg>", "wrench": "<svg viewBox='0 0 24 24'><path d='M14.7 6.3a4.5 4.5 0 0 0-6 5.6L3 17.6V21h3.4l5.7-5.7a4.5 4.5 0 0 0 5.6-6l-3 3-2.4-.6-.6-2.4 3-3z'/></svg>", "mega": "<svg viewBox='0 0 24 24'><path d='M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 10H3zM21 5a3 3 0 0 1 0 6'/></svg>", "chat": "<svg viewBox='0 0 24 24'><path d='M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z'/><path d='M8.5 11h.01M12 11h.01M15.5 11h.01'/></svg>", "pwa": "<svg viewBox='0 0 24 24'><rect x='5' y='3' width='14' height='18' rx='3'/><path d='M12 8v6M9.5 11.5 12 14l2.5-2.5M9 18h6'/></svg>", "pen": "<svg viewBox='0 0 24 24'><path d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5z'/></svg>"};
 let lang='sk';try{lang=localStorage.getItem('lang')||'sk'}catch(e){} if(!T[lang])lang='sk';
 function set(l){if(!T[l])l='sk';lang=l;try{localStorage.setItem('lang',l)}catch(e){}document.documentElement.lang=l;const t=T[l];document.title=t.title;
-document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=t[e.dataset.i]);
+document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v)e.innerHTML=v});
 document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t[e.dataset.p]);
 document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
 document.getElementById('cards').innerHTML=t.cards.map(c=>`<div class="card"><div class="ico">${ICONS[c[0]]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');

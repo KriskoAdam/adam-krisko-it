@@ -75,6 +75,9 @@ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.d
 document.getElementById('cards').innerHTML=t.cards.map(c=>`<div class="card"><div class="ico">${c[0]}</div><h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('');
 document.getElementById('topic').innerHTML=t.topics.map(x=>`<option>${x}</option>`).join('');}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.l));set(lang);
-document.getElementById('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
-location.href=`mailto:Adam.krisko@yahoo.com?subject=${encodeURIComponent('[IT] '+d.get('topic'))}&body=${encodeURIComponent(d.get('msg')+'\n\n'+d.get('name')+' ('+d.get('email')+')')}`;};
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const d=new FormData(e.target);const btn=e.target.querySelector('button');btn.disabled=true;
+try{const r=await fetch('https://formsubmit.co/ajax/Adam.krisko@yahoo.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({name:d.get('name'),email:d.get('email'),topic:d.get('topic'),message:d.get('msg'),_subject:'[Kriško IT] '+d.get('topic')})});
+if(!r.ok)throw 0;e.target.reset();btn.textContent='✓';}
+catch(_){location.href=`mailto:Adam.krisko@yahoo.com?subject=${encodeURIComponent('[IT] '+d.get('topic'))}&body=${encodeURIComponent(d.get('msg')+'\n\n'+d.get('name')+' ('+d.get('email')+')')}`;}
+btn.disabled=false;};
 </script></body></html>
